@@ -102,3 +102,5 @@ The YAML file should look something like this:
 :missions: []
 :mpmissions: []
 ```
+
+Keys for both the `allowed_mods` and `required_mods` entries will be uploaded.
