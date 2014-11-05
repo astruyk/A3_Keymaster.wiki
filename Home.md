@@ -2,6 +2,8 @@ This is a quick script intended to make updating server keys on an ARMA 3 server
 
 The config files can all be updated on the fly (for example, via DropBox) so that pushing updates to users is only necessary for program updates or if the config file location changes.
 
+# Usage
+
 Normally an end user will only have to type something like the following:
 ```
 update.server.exe --config=https://path/to/remote/config/file.json
@@ -16,3 +18,8 @@ The steps it actually performs are:
 * Download the individual keys that are associated with each mod.
 * Login to an FTP server and update the keys.
 
+# Setup
+
+For end-users there should be little or no setup required. You only need to know the `--config` path to pass to the program, and not even that if your admin has setup batch files for you to use.
+
+Admins, you have a little bit of work to do. See the [[Advanced Setup]] page for more information.
