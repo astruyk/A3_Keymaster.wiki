@@ -66,3 +66,39 @@ py generate_mod_mapping.py --inputDir="C:\Path\To\My\Mod\Folder" --outputFile="C
 The script will (by default) also automatically copy all of the discovered keys to the same folder as the output file. This behaviour can be suppressed with the `--captureKeys=False` option.
 
 # Play With Six Server Setups
+
+If you have a PWS YAML file that you use to share a mod set with your players, you can specify a `playWithSixServerConfigUrl` value in the user config file. The program will automatically download the YAML file and combine the mods it finds there with the ones specified in the `manualMods` entry.
+
+The YAML file should look something like this:
+```
+--- 
+:name: JTF2 - Public Ops
+:ip: "208.100.45.13"
+:port: 2302
+:password: ""
+:info: http://jointtaskforce2.com
+:motd: []
+:rules: []
+:force_server_name: true
+:open: false
+:hidden: false
+:force_mod_update: yes
+:required_mods:
+- "@sthud_a3"
+:allowed_mods:
+- "@ASR_AI3"
+- "@CBA_A3"
+- "@JSRS2"
+- "@HRP"
+- "@outlw_magrepack"
+- "@sthud_a3"
+- "@st_stamina_bar"
+- "@st_map_autobrightness"
+- "@st_nametags"
+- "@tao_foldmap_a3"
+- "@TPWCAS_A3"
+- "@VTS_WeaponResting"
+:apps: []
+:missions: []
+:mpmissions: []
+```
