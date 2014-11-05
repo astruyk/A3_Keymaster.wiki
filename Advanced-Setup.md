@@ -65,7 +65,7 @@ This file is placed in a publicly accessible location (typically a webpage or dr
 
 Any key that is listed in the `keyMappingFile` must be placed in a similar location (that is, publicly accessible via a URL).
 
-There is a script provided to assist setting up this file [here](https://github.com/astruyk/A3_ServerManager/blob/master/src/generate_mod_mapping.py).
+There is a script provided to assist setting up this file [here](https://github.com/astruyk/A3_ServerManager/blob/master/src/generate_mod_mapping.py). It requires a version of [python 3](https://www.python.org/downloads/).
 
 A typical usage of this script would be:
 ```
