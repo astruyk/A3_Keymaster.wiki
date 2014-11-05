@@ -1,3 +1,5 @@
+It is aimed at solving a specific problem with some third-party hosted sites: ARMA only allows one folder for server keys. Our server often switches between a 'private' and a 'public' setup - but moving the right set of keys into and out of the 'keys' folder is error prone and tedious. Often it is easier to simply leave all the keys on the server - even if they aren't being used - which leads to people being able to connect and use mods that might interfere with public play.
+
 This is a quick script intended to make updating server keys on an ARMA 3 server as painless as possible for novice users. It handles gathering a list of keys required for a specific mod set, locating the latest version of them from a pool of the keys, and then updating the keys folder on an FTP server.
 
 The config files can all be updated on the fly (for example, via DropBox) so that pushing updates to users is only necessary for program updates or if the config file location changes.
