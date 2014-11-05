@@ -20,8 +20,6 @@ The steps it actually performs are:
 
 # Setup
 
-For end-users there should be little or no setup required. You only need to know the `--config` path to pass to the program, and not even that if your admin has setup batch files for you to use.
-
-Simply type in the command, or double-click the batch file to setup the server.
+For end-users there should be little or no setup required. You only need to know the `--config` path to pass to the program, and not even that if your admin has setup batch files for you to use. Simply type in the command or double-click the batch file to setup the server.
 
 Admins, you have a little bit of work to do. See the [[Advanced Setup]] page for more information.
