@@ -29,6 +29,14 @@ This file should be placed somewhere the user can access it using a URL (typical
 update.server.exe --config=https://path/to/remote/config/file.json
 ```
 
+It is recommended that, if you have more than one server config, you provide a set of batch files to your users so that they can easily launch the program with the right `--config` parameter.
+
+Something like the following should suffice:
+```
+update.server.exe --config=https://path/to/remote/config/file.json
+pause
+```
+
 # Generating a keyLocation and keyMappingFile
 
 In order to know what keys are required for a mod the program must be pointed at a `keyMappingFile`. This is a simple JSON file with the following format:
