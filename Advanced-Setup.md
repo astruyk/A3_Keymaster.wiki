@@ -26,20 +26,20 @@ This file is a simple JSON file with the following format:
 
 This file should be placed somewhere the user can access it using a URL (typically on a webserver or a public dropBox folder). The url is then provided as the `--config` option when running the program. For example:
 ```
-update.server.exe --config=https://path/to/remote/config/file.json
+keymaster.exe --config=https://path/to/remote/config/file.json
 ```
 
 It is recommended that, if you have more than one server config, you provide a set of batch files to your users so that they can easily launch the program with the right `--config` parameter.
 
 Something like the following should suffice:
 ```
-update.server.exe --config=https://path/to/remote/config/file.json
+keymaster.exe --config=https://path/to/remote/config/file.json
 pause
 ```
 
 # Generating a keyLocation and keyMappingFile
 
-In order to know what keys are required for a mod the program must be pointed at a `keyMappingFile`. This is a simple JSON file with the following format:
+In order to know what keys are required for a mod the program must be pointed at a `keyMapping` file. This is a simple JSON file with the following format:
 ```
 {
     "@ModOne":[
@@ -61,17 +61,15 @@ In order to know what keys are required for a mod the program must be pointed at
 }
 ```
 
-This file is placed in a publicly accessible location (typically a webpage or dropBox public folder) and the URL set in the `keyMappingFile` entry of the user config file.
+This file is placed in a publicly accessible location (typically a webpage or dropBox public folder) and the URL set in the `keyMappingFile` entry of the user config file. Any key that is listed in the `keyMapping` file must be placed in a similar location (that is, publicly accessible via a URL).
 
-Any key that is listed in the `keyMappingFile` must be placed in a similar location (that is, publicly accessible via a URL).
-
-There is a script provided to assist setting up this file [here](https://github.com/astruyk/A3_ServerManager/blob/master/src/generate_mod_mapping.py). It requires a version of [python 3.X.X](https://www.python.org/downloads/).
+There is a script provided to assist setting up this file [here](https://github.com/astruyk/A3_Keymaster/blob/master/src/gatekeeper.py). It requires a version of [python 3.X.X](https://www.python.org/downloads/).
 
 A typical usage of this script would be:
 ```
-py generate_mod_mapping.py --inputDir="C:\Path\To\My\Mod\Folder" --outputFile="C:\Path\To\My\Dropbox\Public\Subfolder\my_keyMappingFile_name.json"
+py gatekeeper.py --inputDir="C:\Path\To\My\Mod\Folder" --outputFile="C:\Path\To\My\Dropbox\Public\Subfolder\my_keyMappingFile_name.json"
 ```
-The script will (by default) also automatically copy all of the discovered keys to the same folder as the output file. This behaviour can be suppressed with the `--captureKeys=False` option.
+The script will (by default) also automatically copy all of the discovered keys to the same folder as the output file. This behaviour can be suppressed with the `--captureKeys=False` option, or you can change the folder with the `--keyDir` option.
 
 # Play With Six Server Setups
 
