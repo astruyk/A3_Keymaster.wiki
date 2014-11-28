@@ -1,4 +1,4 @@
-![http://en.wikipedia.org/wiki/Ghostbusters](http://i.imgur.com/WvWg011.jpg)
+![http://en.wikipedia.org/wiki/Ghostbusters](http://cdn5.movieclips.com/sony/g/ghostbusters-1984/0191715_5971_MC_Tx304.jpg)
 
 Keymaster is aimed at solving a specific problem with some third-party server hosting sites:
 > ARMA only allows one folder for server keys. Our server often switches between a 'private' and a 'public' setup - but moving the right set of keys into and out of the 'keys' folder is error prone and tedious. Often it is easier to simply leave all the keys on the server - even if they aren't being used - which leads to people being able to connect and use mods that might interfere with public play.
