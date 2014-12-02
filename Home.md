@@ -9,22 +9,16 @@ The config files can all be updated on the fly (for example, via DropBox) so tha
 
 # Usage
 
-Normally an end user will only have to type something like the following:
-```
-keymaster.exe --config=https://path/to/remote/config/file.json
-```
-and the program should take care of the rest.
-
-The steps it actually performs are:
-* Download the config file with the latest settings for the mods to use, locations of the various keystores, and some authentication information for logging into the server.
-  * Don't worry if you're not an admin you don't need to worry about any of the specifics here. It should all be setup for you.
-* Download a mapping file that is used to determine what keys are needed for what mods.
-* (optional) Download and examine a play-with-six server repository file to determine which mods are needed.
-* Download the individual keys that are associated with each mod.
-* Login to an FTP server and update the keys.
+For an end-user the instructions to use are normally something like:
+* Shut down the server (using a web-portal or some other method)
+* Run `Gatekeeper.exe`
+* Choose the desired server configuration from the drop-down menu (these options will be called different things depending on how your server is configured)
+* Press the 'Go' button
+* Wait for the 'Server Successfully Updated' message
+* Restart the server
 
 # Setup
 
-For end-users there should be little or no setup required. You only need to know the `--config` path to pass to the program, and not even that if your admin has setup batch files for you to use. Simply type in the command or double-click the batch file to setup the server.
+For end-users there should be little or no setup required.
 
-Admins, you have a little bit of work to do. See the [[Advanced Setup]] page for more information.
+Admins, you have a little bit of work to do. See the [[Admin Setup]] page for more information.
