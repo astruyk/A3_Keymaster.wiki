@@ -1,40 +1,58 @@
-# The User Config File
+The only requirement for using the program is that you have some place to put the configuration files and keys that are required. This can be something like a clan webpage - or (as in my case) a simple Dropbox public folder. All that is necessary is that the various pieces of information are publicly available.
 
-In order for the program to be run there are a few files required:
-* A configuration file that holds the following information:
-  * A root URL that points to the folder containing the keys to put on the server.
-  * A URL to a file that contains a mapping of a set of mods to the keys required for that mod (see below for details)
-  * (optional) A URL to a Play-with-six server config that holds the currently active mods
-  * (optional) A set of specific keys that should always be included even if no mod requires them
-  * (optional) A set of mods that should have their keys included (in addition to any pulled from a pw6 configuration file)
-  * FTP credentials and access information
+In order to configure Gatekeeper you will need to do a few things:
+* Generate a 'key mapping' file that tells the program the keys required for each mod
+* Upload the keys to your remote server
+* Generate a configuration file that the clients will download
+* Setup a config file to be distributed to users (along with the executable) that points to the configuration file
 
-This file is a simple JSON file with the following format:
-```
-{
-	"keyLocation" : "https://some/folder/with/the/keys/in/it",
-	"keyMappingFile" : "https://path/to/mapping/file.json",
-	"playWithSixServerConfigUrl" : "https://path/to/pw6/config/file.yml",
-	"manualKeys" : ["a3.bikey"],
-	"manualMods" : ["@SomeMod", "@SomeOtherMod"],
-	"ftpAddress" : "192.168.0.1",
-	"ftpUser" : "myLoginName",
-	"ftpPassword" : "myPassword",
-	"ftpPath" : "/path/to/folder/to/store/keys"
-}
-```
+# The Config File (XML)
+This is a hand-written file that contains the settings for each client. It will be downloaded during the client's startup to let the program configure itself. It is normally placed in a publicly available location (like dropbox). You will need the URL to this file when setting up the settings.xml to distribute to your clients.
 
-This file should be placed somewhere the user can access it using a URL (typically on a webserver or a public dropBox folder). The url is then provided as the `--config` option when running the program. For example:
+Here's an example of the config file (as of 2.0.1):
 ```
-keymaster.exe --config=https://path/to/remote/config/file.json
-```
+<config>
+	<ftpAddress>192.168.0.1</ftpAddress> <!-- Replace with your FTP server address -->
+	<ftpUser>someUser</ftpUser> <!-- Replace with your FTP server username -->
+	<ftpPassword>somePassword1</ftpPassword> <!-- Replace with your FTP server password -->
+	<ftpArmaPath>/some/path/to/arma/folder</ftpArmaPath> <!-- The path on the server to the ARMA install folder -->
+	<ftpParFileName>startupParameters.par</ftpParFileName> <!-- The name of the generated PAR file that should contain the startup parameters -->
+	<keystoreUrl>http://some/path/to/your/keys</keystoreUrl> <!-- The URL of the folder containing all the keys to download -->
+	<keyMappingFileUrl>http://some/path/to/your/keys/keyMapping.json</keyMappingFileUrl> <!-- The URL of the key mapping file -->
 
-It is recommended that, if you have more than one server config, you provide a set of batch files to your users so that they can easily launch the program with the right `--config` parameter.
-
-Something like the following should suffice:
-```
-keymaster.exe --config=https://path/to/remote/config/file.json
-pause
+	<!-- These will be globally applied to all server configs -->
+	<manualKeys>
+		<key>a3.bikey</key> <!-- This is the default ARMA key... It's needed for pretty much everything -->
+	</manualKeys>
+	
+	<!-- Keys that shouldn't be added even if a mod says they need it -->
+	<!-- Normally used for mods that pack 'global' versions of their keys when we just want the version-specific key -->
+	<blacklistKeys>
+		<key>xla_alexander.bikey</key>    <!-- Fixed Arsenal Mod -->
+		<key>xla_fixedarsenal.bikey</key> <!-- Fixed Arsenal Mod -->
+	</blacklistKeys>
+	
+	<!-- These mods will be ignored when generating the -mod argument in the .par file -->
+	<!-- and so will not be loaded by the server -->
+	<clientOnlyModList>
+		<mod>@JSRS2</mod>
+		<mod>@HRP</mod>
+		<mod>@Ares</mod>
+		<mod>@outlw_magrepack</mod>
+		<mod>@sthud_a3</mod>
+		<mod>@st_stamina_bar</mod>
+		<mod>@st_map_autobrightness</mod>
+		<mod>@st_nametags</mod>
+		<mod>@tao_foldmap_a3</mod>
+		<mod>@VTS_WeaponResting</mod>
+	</clientOnlyModList>
+	
+	<!-- The specific settings for each server setup -->
+	<serverConfig name="Public Server" >
+		<playWithSixConfigFileUrl>http://some/path/to/pws_repository.yml</playWithSixConfigFileUrl>
+		<parFileSourceUrl>http://some/path/to/param/template.par</parFileSourceUrl>
+	</serverConfig>
+</config>
 ```
 
 # Generating a keyLocation and keyMappingFile
@@ -61,7 +79,9 @@ In order to know what keys are required for a mod the program must be pointed at
 }
 ```
 
-This file is placed in a publicly accessible location (typically a webpage or dropBox public folder) and the URL set in the `keyMappingFile` entry of the user config file. Any key that is listed in the `keyMapping` file must be placed in a similar location (that is, publicly accessible via a URL).
+This file is placed in a publicly accessible location (typically a webpage or dropBox public folder) and the URL set in the `<keyMappingFileUrl>` element of the user config file.
+
+The keys themselves should be placed in the folder specified in the `<keystoreUrl>` element.
 
 There is a script provided to assist setting up this file [here](https://github.com/astruyk/A3_Keymaster/blob/master/src/gatekeeper.py). It requires a version of [python 3.X.X](https://www.python.org/downloads/).
 
@@ -73,7 +93,7 @@ The script will (by default) also automatically copy all of the discovered keys 
 
 # Play With Six Server Setups
 
-If you have a PWS YAML file that you use to share a mod set with your players, you can specify a `playWithSixServerConfigUrl` value in the user config file. The program will automatically download the YAML file and combine the mods it finds there with the ones specified in the `manualMods` entry.
+If you have a PWS YAML file that you use to share a mod set with your players, you can specify a `<playWithSixConfigFileUrl>` element in the config file. The program will automatically download the YAML file and combine the mods it finds there with the ones specified in the `manualMods` entry.
 
 The YAML file should look something like this:
 ```
