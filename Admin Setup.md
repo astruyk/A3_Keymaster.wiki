@@ -53,12 +53,12 @@ Here's an example of the config file (as of 2.0.1):
 		<parFileSourceUrl>http://some/path/to/param/template.par</parFileSourceUrl>
 	</serverConfig>
 	<serverConfig name="Private Server">
-		<playWithSixConfigFileUrl>http://some/path/to/pws_repository2.yml</playWithSixConfigFileUrl>
-		<parFileSourceUrl>http://some/path/to/param/template2.par</parFileSourceUrl>
-	</serverConfig>
 		<serverOnlyMods>
 			<mod>@cse_server</mod> <!-- Adds a mod to the server startup params ONLY (i.e. no keys to upload) -->
 		</serverOnlyMods>
+		<playWithSixConfigFileUrl>http://some/path/to/pws_repository2.yml</playWithSixConfigFileUrl>
+		<parFileSourceUrl>http://some/path/to/param/template2.par</parFileSourceUrl>
+	</serverConfig>
 	<!-- ... More server configs here ... -->
 </config>
 ```
