@@ -7,6 +7,12 @@ This is a quick script intended to make updating server keys on an ARMA 3 server
 
 The config files can all be updated on the fly (for example, via DropBox) so that pushing updates to users is only necessary for program updates or if the config file location changes.
 
+The high-level feature list (as of 2.0.1) is:
+* Support for automatically updating the 'keys' folder on your remote (FTP) server
+* Support for generating a -mod command line to use with the uploaded keys
+* Support for generating a '.par' file based on a user-specified template to change the mod list & server settings dynamically.
+* Support for importing mod lists from PlayWithSix, blacklisting keys and manually specifying mods.
+
 # Usage
 
 For an end-user the instructions to use are normally something like:
