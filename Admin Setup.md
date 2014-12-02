@@ -91,7 +91,7 @@ This file is placed in a publicly accessible location (typically a webpage or dr
 
 The keys themselves should be placed in the folder specified in the `<keystoreUrl>` element.
 
-There is a script provided to assist setting up this file [here](https://github.com/astruyk/A3_Keymaster/blob/master/src/gatekeeper.py). It requires a version of [python 3.X.X](https://www.python.org/downloads/).
+There is a script provided (`keymaster.py`) to assist setting up this file. It requires a version of [python 3.X.X](https://www.python.org/downloads/).
 
 A typical usage of this script would be:
 ```
