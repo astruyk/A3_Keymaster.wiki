@@ -6,7 +6,20 @@ In order to configure Gatekeeper you will need to do a few things:
 * Generate a configuration file that the clients will download
 * Setup a config file to be distributed to users (along with the executable) that points to the configuration file
 
-# The Config File (XML)
+# Client Configuration File (XML)
+This is a file that is distributed alongside the client .exe and points to the remote configuration file. 
+
+The file should be named `settings.xml`.
+
+Currently (v.2.0.1) there is only one element needed:
+```
+<settings>
+	<configUrl>https://dl.dropboxusercontent.com/u/2015650/JTF2Repository/update_server/jtf2_keymaster_config.xml</configUrl>
+</settings>
+```
+
+
+# The Remote Configuration File (XML)
 This is a hand-written file that contains the settings for each client. It will be downloaded during the client's startup to let the program configure itself. It is normally placed in a publicly available location (like dropbox). You will need the URL to this file when setting up the settings.xml to distribute to your clients.
 
 Here's an example of the config file (as of 2.0.1):
