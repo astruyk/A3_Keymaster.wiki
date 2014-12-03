@@ -14,7 +14,7 @@ The file should be named `settings.xml`.
 Currently (v.2.0.1) there is only one element needed:
 ```
 <settings>
-	<configUrl>https://dl.dropboxusercontent.com/u/2015650/JTF2Repository/update_server/jtf2_keymaster_config.xml</configUrl>
+	<configUrl>http://some/path/to/your/keymaster_config.xml</configUrl>
 </settings>
 ```
 
